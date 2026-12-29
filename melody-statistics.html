@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melody statistics in Pingfall</title>
+<style>
+  body { font: 17px/1.6 system-ui, sans-serif; color: #1b2a4a; background: #f3f5fa; margin: 0; }
+  main { max-width: 38em; margin: 0 auto; padding: 2.5em 1.25em 4em; }
+  h1 { font-size: 1.7em; margin-bottom: .2em; }
+  h2 { font-size: 1.15em; margin-top: 2em; }
+  pre { overflow-x: auto; background: #e6eaf4; padding: .8em 1em; border-radius: 6px; font-size: .8em; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+<h1>Melody statistics in Pingfall</h1>
+<p>Some of Pingfall's melodies are drawn from a probability model. The numbers below are that
+model's tables. They were counted from the <strong>Weimar Jazz Database v2.1</strong>
+(<a href="https://jazzomat.hfm-weimar.de">https://jazzomat.hfm-weimar.de</a>), which is made available under the Open Database License 1.0
+(<a href="https://opendatacommons.org/licenses/odbl/1.0/">https://opendatacommons.org/licenses/odbl/1.0/</a>). These tables are offered under the same
+licence. Any rights in individual contents of the database remain with their owners.</p>
+<p>Please cite the database as: Pfleiderer, M., Frieler, K., Abeßer, J., Zaddach, W.-G. and
+Burkhart, B. (eds.), <em>Inside the Jazzomat: New Perspectives for Jazz Research</em>, Schott Campus,
+2017.</p>
+<h2>How they were counted</h2>
+<p>From the 435 solos in 4/4, about 190,000 notes.</p>
+<ul>
+<li><strong>Intervals</strong>: the size in semitones of each step from one note to the next inside an annotated
+  phrase, from 12 down to 12 up, as a percentage of all steps.</li>
+<li><strong>Notes over chords</strong>: for each note, its pitch in semitones above the root of the annotated
+  chord sounding at its onset, as a percentage of all notes over chords of that kind.</li>
+</ul>
+<p>All values are rounded to one decimal place.</p>
+<h2>Intervals, from -12 to +12 semitones (%)</h2>
+<pre><code>0.1 0.1 0.2 0.4 0.4 0.9 0.7 3.2 5.2 9.0 15.3 14.2 4.6 13.6 13.2 8.4 3.9 3.1 0.7 1.1 0.5 0.4 0.2 0.1 0.2
+</code></pre>
+<h2>Notes over chords, from the root up by semitones (%)</h2>
+<pre><code>Major            14.5  2.6 11.5  4.6 14.3  6.4  4.2 16.1  3.0  9.8  3.5  9.5
+Dominant seventh 14.1  5.2  9.4  5.5  9.9  8.5  4.7 13.1  5.2  8.8 11.1  4.4
+Minor            13.4  3.9 10.1 13.7  3.6 11.4  4.2 14.0  4.5  7.0  9.4  4.8
+Half-diminished  10.4  8.6  4.3 14.5  4.6 13.6 11.2  3.8  8.1  5.7 10.8  4.4
+</code></pre>
+<h2>Other numbers the model uses</h2>
+<p>Notes are chosen between MIDI 58 and 88. A phrase's last note, and the note on the hit that clears
+a level, may only be the root, third, fifth or seventh of the chord. Over a dominant seventh with
+a flat ninth, the weights of the ninth and the flat ninth change places. The range curve is
+centred on MIDI 72, chosen by hand. Its variance, 29 semitones squared, is from Temperley, "A Probabilistic Model of
+Melody Perception", <em>Cognitive Science</em> 32, 2008. Three weights were chosen by hand and are not
+from the database: a note that rings a beat or longer is 1.4 times as likely to be a chord tone,
+a phrase ending is 1.6 times as likely to be reached from a semitone away, and the step from one
+phrase to the next uses the square root of the interval table.</p>
+<p><a href="./">Pingfall privacy policy</a></p>
+</main>
+</body>
+</html>
